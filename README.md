@@ -90,3 +90,7 @@ quickshell/   launcher panel and dock
 ## Credits and license
 The bar patches build on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland). Licensed under GPL-3.0.
 No anime artwork or wallpapers are distributed here.
+
+
+---
+Contributions and suggestions are welcome. ⭐
