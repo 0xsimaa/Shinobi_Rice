@@ -12,6 +12,7 @@ Boot and login screens live in the companion project, **Shinobi Splash**.
 ## What you get
 | Script | Feature | Shortcut |
 |---|---|---|
+| `shinobi_launchers.sh` | Desktop launcher panel and a macOS-like dock | `Ctrl+Alt+Space` (panel) |
 | `shinobi_bar.py` | Side bar: avatar, volume and brightness sliders, music card, power button | |
 | `shinobi_topbar.sh` | The same layout for the top bar | |
 | `shinobi_ops.sh` | Desktop Ops card (target, VPN IP, to-do) and cava visualizer | |
@@ -38,6 +39,7 @@ bash scripts/shinobi_set.sh avatar    ~/path/to/you.jpg
 bash scripts/shinobi_set.sh music     ~/path/to/cover.jpg
 
 # 2. the features you want
+bash scripts/shinobi_launchers.sh
 python3 scripts/shinobi_bar.py
 bash scripts/shinobi_topbar.sh
 bash scripts/shinobi_ops.sh
@@ -52,6 +54,10 @@ bash scripts/shinobi_startup.sh
 bash scripts/shinobi_set.sh terminal ~/path/to/you.png
 ```
 It prints the `fastfetch` line to add to your shell config (needs a sixel-capable terminal such as foot).
+
+**Dock and panel apps** - edit `~/.config/shinobi/dock.json` and `panel.json`.
+In the dock, `app` is a regular expression for the window class, so a running window
+stays on its pinned icon.
 
 **New theme** (name, wallpaper, accent colour, bar position)
 ```bash
@@ -70,11 +76,13 @@ Find a window's class with `hyprctl clients | grep class`.
 
 ## Project layout
 ```
-scripts/   one installer per feature
+scripts/      one installer per feature
+quickshell/   launcher panel and dock
 ```
 
 ## Troubleshooting
 - **A widget does not show:** run `qs -c ops` (or `shinobi`) in a terminal and read the error.
+- **A running app shows twice in the dock:** put its class (`hyprctl clients | grep class`) in `dock.json`.
 - **A startup app lands on the wrong workspace:** check its class and fix the regex in `startup.conf`.
 - **"Could not find ... block":** your illogical-impulse version differs; nothing was changed.
 - **Turn CTF mode off:** `~/.local/bin/shinobi-ctf off`
